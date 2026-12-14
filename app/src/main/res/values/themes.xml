@@ -4,4 +4,12 @@
     <style name="Theme.App1_1" parent="android:Theme.Material.Light.NoActionBar" />
 
     <style name="Theme.Ut2_p8" parent="android:Theme.Material.Light.NoActionBar" />
+
+    <style name="Theme.EXAMEN_MGV" parent="android:Theme.Material.Light.NoActionBar" />
+
+    <style name="Theme._3_06" parent="android:Theme.Material.Light.NoActionBar" />
+
+    <style name="Theme._3_6" parent="android:Theme.Material.Light.NoActionBar" />
+
+    <style name="Theme.Practica7" parent="android:Theme.Material.Light.NoActionBar" />
 </resources>

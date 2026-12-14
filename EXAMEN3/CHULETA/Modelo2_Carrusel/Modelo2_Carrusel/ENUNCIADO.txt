@@ -1,0 +1,4 @@
+MODELO 2 - CARRUSEL E INTENTS (Corrutinas + Job)
+1. Carrusel cíclico que cambia cada 5 s, con Iniciar, Detener y Anterior.
+2. Cuenta atrás y barra de progreso.
+3. Segunda pestaña: web, mapa, marcador, SMS, email y compartir.

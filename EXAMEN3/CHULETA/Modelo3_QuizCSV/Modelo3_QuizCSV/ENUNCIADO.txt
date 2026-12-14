@@ -1,0 +1,5 @@
+MODELO 3 - QUIZ CON CSV
+1. RadioButtons para alternar Jugar / Gestionar.
+2. Grabar preguntas al final del CSV en memoria interna.
+3. Pregunta aleatoria, comprobar respuesta y puntuación.
+4. Listar y borrar preguntas, y compartir el contenido.

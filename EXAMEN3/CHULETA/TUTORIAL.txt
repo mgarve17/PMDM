@@ -1,0 +1,55 @@
+CÓMO INCORPORAR CADA ELEMENTO
+
+ORDEN DE TRABAJO
+1. Dependencias en app/build.gradle.kts y Sync.
+2. Datos (Entity, DAO, Database). 3. ViewModel. 4. Pantallas. 5. Navegación. 6. MainActivity.
+
+ABRIR UN MODELO
+Descomprime el zip, File > Open y elige la carpeta que contiene settings.gradle.kts.
+
+MENÚ INFERIOR (Modelos 1 y 2)
+- La función Barra() está al final de MainActivity.kt.
+- Se llama desde Scaffold(bottomBar = { Barra(nav, listOf("A", "B")) }).
+- Cada nombre de la lista necesita su composable("A") dentro de NavHost.
+- El NavHost usa Modifier.padding(p) para que la barra no tape el contenido.
+
+NUEVA PANTALLA
+1. Crea @Composable fun Nueva(volver: () -> Unit).
+2. En NavHost: composable("nueva") { Nueva { nav.popBackStack() } }
+3. Desde un botón: nav.navigate("nueva")
+Pasa funciones (lambdas) a las pantallas, no el nav.
+
+ROOM (Modelo 1, Data.kt)
+- Plugin KSP en los dos build.gradle.kts y las tres líneas de Room.
+- @Entity = tabla, @Dao = consultas, @Database = lista las entidades.
+- La base se crea en el ViewModel. La pantalla llama a vm.funcion(), nunca al DAO.
+- Campo nuevo: añádelo a la entidad, sube version y desinstala la app (o usa
+  fallbackToDestructiveMigration(), que borra los datos).
+- ON UPDATE CASCADE: onUpdate = ForeignKey.CASCADE en la ForeignKey.
+
+VIEWMODEL
+- Hereda de AndroidViewModel(app). Se crea en MainActivity: by viewModels<LigaVM>()
+- Si el profesor pide parámetros propios, hace falta un ViewModelProvider.Factory
+  como el de tu Práctica 7.
+
+DATASTORE
+- Declara val Context.store fuera de las clases, y una clave por dato.
+- Leer: store.data. Escribir: store.edit { } dentro de una corrutina.
+
+CORRUTINAS (Modelo 2)
+- val scope = rememberCoroutineScope(); job = scope.launch { ... }
+- delay() no bloquea. job?.cancel() detiene. enabled evita lanzarla dos veces.
+
+INTENTS (Modelo 2)
+- val c = LocalContext.current, y después c.startActivity(intent) en el onClick.
+
+CSV (Modelo 3)
+- Funciones fuera del composable, con context.filesDir. No necesita permisos.
+- appendText añade; writeText sobrescribe.
+
+IMÁGENES
+- Dependencia Glide, permiso INTERNET en el manifest y GlideImage con @OptIn.
+
+PARA TU PROYECTO CON libs.versions.toml
+Cada implementation("grupo:nombre:versión") se declara en [libraries] y se usa
+como implementation(libs.alias). Mantén las versiones de la plantilla del examen.

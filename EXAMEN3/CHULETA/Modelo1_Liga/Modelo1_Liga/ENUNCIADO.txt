@@ -1,0 +1,7 @@
+MODELO 1 - LIGA (Room + DataStore + Glide + Navegación)
+1. Tablas Equipo y Jugador (1:N) con borrado en cascada.
+2. Listar, crear, editar y borrar jugadores con foto por URL y vista previa.
+3. Crear y borrar equipos, mostrando cuántos jugadores tiene cada uno.
+4. Buscador de jugadores por nombre.
+5. Contador de visitas y color de fondo persistentes (DataStore).
+6. Barra inferior y ruta form/{id}.

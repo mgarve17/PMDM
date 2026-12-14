@@ -1,0 +1,45 @@
+ERRORES FRECUENTES
+
+SDK location not found
+  File > Settings > Android SDK y copia la ruta. En local.properties: sdk.dir=C\:\\Users\\TU_USUARIO\\AppData\\Local\\Android\\Sdk
+
+Failed to find target android-35 / requires compileSdk 36 o superior
+  Cambia compileSdk en app/build.gradle.kts e instala esa versión en
+  Tools > SDK Manager. Si una librería exige una versión de AGP más nueva,
+  baja la versión de la librería o usa el AGP Upgrade Assistant.
+
+INSTALL_FAILED_OLDER_SDK
+  El emulador es más antiguo que minSdk. Baja minSdk o crea otro en Device Manager.
+
+Unsupported class file major version / Java incompatible
+  Settings > Build, Execution, Deployment > Build Tools > Gradle > Gradle JDK: 17 o 21.
+
+Minimum supported Gradle version is X
+  En gradle/wrapper/gradle-wrapper.properties cambia la versión de distributionUrl.
+
+ksp-... is too old / too new for kotlin-...
+  Con KSP antiguo, su versión empieza por la de Kotlin (2.0.21 -> 2.0.21-1.0.28).
+
+AppDatabase_Impl does not exist
+  Falta el plugin KSP o ksp("androidx.room:room-compiler:...").
+
+Room cannot verify the data integrity
+  Cambiaste una entidad: sube version o desinstala la app.
+
+FOREIGN KEY constraint failed
+  El id del padre no existe. Inserta antes el padre.
+
+Unresolved reference
+  Falta el import (Alt+Enter) o la dependencia. Después, Sync.
+
+This API is experimental
+  Añade @OptIn(ExperimentalGlideComposeApi::class) o ExperimentalMaterial3Api.
+
+No se ven las imágenes
+  Permiso INTERNET, URL directa a la imagen y emulador con conexión (Cold Boot).
+
+La app se cierra
+  Abre Logcat, filtra por level:error y busca "Caused by".
+
+Errores raros sin motivo
+  Build > Clean Project, Rebuild, o File > Invalidate Caches.
